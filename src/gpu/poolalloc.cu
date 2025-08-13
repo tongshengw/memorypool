@@ -4,6 +4,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <thrust/device_vector.h>
 
 #include <configure.h>
 #include "poolalloc.cuh"
@@ -23,7 +24,7 @@
 // static BlockHeader memPool[(GPU_MEM_POOL_SIZE/sizeof(BlockHeader))+1];
 
 // TODO: placeholder for now, might be able to reduce memory overhead
-__device__ MemoryPool g_memoryPools[MEM_MAX_THREADS];
+thrust::device_vector<MemoryPool> g_memoryPools;
 
 __device__ static BlockFooter *getBlockFooter(BlockHeader *header) {
     return (BlockFooter *)((char *)header + sizeof(BlockHeader) + header->size);
